@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32-S3 HID Typer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" id="connDot"></span>
+      <h1>ESP32-S3 HID Typer</h1>
+    </div>
+    <div class="status-pills">
+      <span class="pill" id="wsStatusPill">WebSocket: connecting…</span>
+      <span class="pill" id="hidStatusPill">HID: unknown</span>
+      <span class="pill" id="deviceStatePill">State: —</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="editor-panel">
+      <div class="editor-toolbar">
+        <div class="counters">
+          <span id="charCount">0 chars</span>
+          <span id="wordCount">0 words</span>
+          <span id="etaText">ETA —</span>
+        </div>
+        <div class="wpm-control">
+          <label for="wpmInput">WPM</label>
+          <input type="range" id="wpmSlider" min="5" max="300" value="60">
+          <input type="number" id="wpmInput" min="5" max="300" value="60">
+        </div>
+      </div>
+
+      <textarea id="textInput" placeholder="Type or paste the text you want the ESP32-S3 to type on your Mac…"></textarea>
+
+      <div class="controls">
+        <button id="btnStart" class="btn btn-primary">▶ Start</button>
+        <button id="btnPause" class="btn" disabled>⏸ Pause</button>
+        <button id="btnResume" class="btn" disabled>⏵ Resume</button>
+        <button id="btnStop" class="btn btn-danger" disabled>⏹ Stop</button>
+        <button id="btnClear" class="btn btn-ghost">🗑 Clear</button>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+    </section>
+
+    <section class="progress-panel">
+      <h2>Progress</h2>
+
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-percent" id="progressPercent">0%</div>
+
+      <dl class="stat-grid">
+        <div><dt>Characters</dt><dd id="statChars">0 / 0</dd></div>
+        <div><dt>Current WPM</dt><dd id="statWpm">0</dd></div>
+        <div><dt>Elapsed</dt><dd id="statElapsed">0s</dd></div>
+        <div><dt>Remaining</dt><dd id="statRemaining">—</dd></div>
+      </dl>
+
+      <h2>Connection</h2>
+      <dl class="stat-grid">
+        <div><dt>Device state</dt><dd id="infoState">—</dd></div>
+        <div><dt>USB HID</dt><dd id="infoHid">—</dd></div>
+      </dl>
+
+      <div class="auth-box">
+        <label for="tokenInput">Device token</label>
+        <input type="password" id="tokenInput" placeholder="Shared token from config.h">
+        <button id="btnConnect" class="btn btn-secondary">Connect</button>
+      </div>
+      <div class="server-box">
+        <label for="hostInput">Device address</label>
+        <input type="text" id="hostInput" placeholder="esp32-typer.local or 192.168.x.x">
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footnote">
+    Local automation tool. Runs entirely on your LAN. Does not attempt to bypass anti-cheat, anti-bot, or copy/paste protections.
+  </footer>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
