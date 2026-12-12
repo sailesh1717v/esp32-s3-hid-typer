@@ -11,6 +11,19 @@ that bypasses anti-cheat, anti-bot, or copy/paste-restriction systems.**
 It types text visibly and at a configurable, honest WPM — it does not try
 to disguise itself as human input to defeat detection.
 
+## Contents
+
+- [Project Structure](#project-structure)
+- [Libraries](#libraries-used-all-real-verified-library-names)
+- [Typing Engine and Text Handling](#typing-engine-hid-and-text-handling-notes)
+- [State Machine](#state-machine)
+- [Flashing Instructions](#flashing-instructions)
+- [macOS Setup](#macos-setup)
+- [Testing](#testing)
+- [Troubleshooting](#troubleshooting)
+- [Quick Start](#quick-start)
+
+
 ```
 macOS Browser → Web Interface (Wi-Fi) → ESP32-S3 Typing Engine → USB HID → macOS
 ```
@@ -103,7 +116,7 @@ protocol level, not just in the UI.
 
 ---
 
-# PHASE 7 — Flashing Instructions
+## Flashing Instructions
 
 1. Install [PlatformIO](https://platformio.org/) (either the VS Code
    extension, or PlatformIO Core via `pip install platformio
@@ -130,7 +143,7 @@ protocol level, not just in the UI.
    pio device monitor
    ```
 
-# PHASE 8 — Mac Setup
+## macOS Setup
 
 1. **USB connection:** native USB port on the board → USB-C cable → Mac.
 2. **Drivers:** none required. The ESP32-S3's native USB HID and CDC
@@ -152,18 +165,18 @@ protocol level, not just in the UI.
 6. **Test HID functionality:** open TextEdit (Format → Make Plain Text)
    and work through the test procedure below.
 
-# PHASE 9 — Testing
+## Testing
 
 Full 14-step procedure: see `documentation/testing.md`.
 
-# PHASE 10 — Troubleshooting
+## Troubleshooting
 
 Full troubleshooting guide, with commands: see
 `documentation/troubleshooting.md`.
 
 ---
 
-# START HERE
+## Quick Start
 
 1. Install **PlatformIO** (VS Code extension, or `pip install platformio
    --break-system-packages`).
