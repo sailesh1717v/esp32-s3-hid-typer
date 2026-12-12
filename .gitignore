@@ -1,0 +1,12 @@
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# PlatformIO build output
+.pio/
+
+# Local editor settings
+.vscode/
+
+# Temporary files
+*.tmp
